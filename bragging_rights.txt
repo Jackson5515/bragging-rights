@@ -1,0 +1,99 @@
+BRAGGING RIGHT
+Game Concept Summary
+
+OVERVIEW
+Bragging Right is a family-friendly social game about celebrating achievements, sharing stories, and earning playful recognition. Players complete activities, collect Brag Points, create personalized Family Cards, and take part in seasonal challenges. The focus is positive participation rather than putting other players down.
+
+FAMILY PLAY NOTE
+This is a text-based game concept and reference document, not a deployed website or online service. It can be opened, downloaded, and shared privately for family use. No website hosting is enabled.
+
+DESIGN STRUCTURE
+bragging-rights/
+|
++-- README.md
+|
++-- bragging_rights.txt
+
+GAME CONCEPT
+Each player builds a profile around memorable moments: learning a skill, helping someone, finishing a challenge, or making the family laugh. A "brag" is a short claim about something the player did. Other players can appreciate it, ask for proof, or respond with a related story.
+
+The tone should remain warm, inclusive, and humorous. Achievements can be big or small, and every age group should have a fair way to participate.
+
+CORE LOOP
+1. Choose a solo, family, or seasonal challenge.
+2. Complete the activity and submit a brag.
+3. Add optional proof, such as a short story, photo description, or family confirmation.
+4. Receive ratings, reactions, and Brag Points.
+5. Spend points on customization and friendly extras.
+6. Update the Family Card and progress toward season milestones.
+7. Start another challenge or celebrate the results together.
+
+DESIGN PILLARS
+- Celebration over competition: recognize effort and improvement, not only winning.
+- Easy participation: keep turns short and make prompts understandable to all ages.
+- Kind interaction: use constructive reactions and avoid ridicule or personal attacks.
+- Family ownership: players control their stories, cards, and sharing choices.
+- Visible progress: rewards and seasonal milestones should be clear and attainable.
+- Flexible play: support quick tabletop-style rounds as well as longer family challenges.
+
+ENTRY AND PLAYER JOURNEY
+Entry begins with a display name, an optional avatar, and a family group selection. New players receive a starter Family Card and a small set of prompts. A guided first turn explains how to submit a brag, rate another player, and collect a reward.
+
+Returning players see active challenges, pending brag requests, recent family activity, and season progress. A player may participate without posting anything sensitive; written stories and offline activities are always valid alternatives to media-based proof.
+
+GAME MODES
+Quick Brag: One player shares a recent achievement and the group responds. Designed for a short turn.
+
+Challenge Round: Everyone receives the same prompt, completes it, and shares the result. The group celebrates favorite entries rather than ranking every detail.
+
+Brag Battle: Two players answer related prompts and receive friendly ratings. Both can earn rewards; the higher-rated entry receives a small bonus.
+
+Family Quest: A cooperative challenge completed across several turns, such as preparing a meal, learning a game, or finishing a home project.
+
+Season Event: A themed collection of prompts and milestones available for a limited period. Rewards remain cosmetic or celebratory so late joiners are not disadvantaged.
+
+EARNING AND SPENDING
+Brag Points are the main progression currency. Players earn them by submitting eligible brags, completing challenges, giving thoughtful feedback, and finishing family quests. Daily rewards should be modest, with no penalty for missing a day.
+
+Suggested earning rules:
+- Submit a valid brag: 10 Brag Points.
+- Complete a challenge: 15 Brag Points.
+- Complete a family quest: 25 Brag Points shared equally among participants.
+- Provide proof when requested: 5 Brag Points, once per brag.
+- Give constructive feedback: 2 Brag Points, with a per-round limit.
+- Reach a season milestone: the reward shown on that milestone.
+
+Players spend Brag Points on Family Card frames, titles, stickers, avatar decorations, prompt rerolls, and celebratory effects. Spending must never remove another player's points or block core play. Duplicate rewards convert into a small, clearly displayed refund.
+
+RATING AND REWARD RULES
+Ratings use a simple five-star scale covering creativity, effort, and storytelling. A rating is encouragement, not a judgment of personal worth. Players cannot rate their own submissions, and repeated automated or retaliatory ratings should be excluded.
+
+A brag becomes reward-eligible when it follows the prompt and community rules. Ratings may unlock small bonuses at clear thresholds, but every valid participant receives the base reward. Ties are acceptable. In cooperative modes, rewards depend on group completion rather than individual ranking.
+
+BRAG REQUESTS AND PROOF
+A brag request invites another player to answer a specific prompt, such as "Show us something new you learned." Requests must be optional, respectful, and appropriate for the recipient. Players can decline without losing points or progress.
+
+Proof can be a family confirmation, a brief explanation, a checklist result, or an optional photo or video description. Proof is used to confirm participation, not to demand private information. No exact location, school details, contact information, or other sensitive data should be requested.
+
+FAMILY CARDS AND GROUPS
+A Family Card is a player's customizable identity within the game. It displays a chosen name, avatar, favorite achievements, earned titles, season badge, and selected brags. Players choose which entries are visible.
+
+A Family Group is a private collection of players who share challenges and celebrate progress together. Groups may have a name, emblem, invitation code, and one or more family organizers. Organizers manage invitations, prompts, and content visibility; they do not own another player's personal stories.
+
+SEASON PROGRESSION
+Each season has a theme, a milestone track, and a collection of prompts. Players earn Season Stars by completing eligible activities. Milestones unlock cosmetic items, Family Card decorations, and commemorative badges.
+
+The track should include short-, medium-, and long-term goals so occasional players can still enjoy meaningful rewards. At season end, keep earned badges visible and move unfinished seasonal prompts into a relaxed archive where appropriate. Competitive rankings reset, while personal achievements remain.
+
+PRIVACY AND SHARING
+Family Groups are private by default. Players choose what appears on their Family Card and what can be shared outside the group. Minors should participate under family-defined rules, with organizers able to review invitations and shared content.
+
+Do not require public posting, precise location, or identifying documents as proof. Provide clear controls to edit or delete a brag, leave a group, and remove shared media. Private Slack sharing of this document does not change the visibility of any family game content.
+
+FUTURE IDEAS
+- Printable challenge decks and score sheets for offline family nights.
+- Accessibility options including larger text, read-aloud prompts, and reduced-motion effects.
+- Intergenerational prompt packs focused on family history and storytelling.
+- Cooperative family achievements with no individual ranking.
+- Optional annual recap cards assembled from player-approved highlights.
+- A lightweight local prototype for testing turns without deploying a public website.
