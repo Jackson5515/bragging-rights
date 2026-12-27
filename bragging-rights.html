@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bragging Right — Family Party Game</title>
+<style>
+:root{--ink:#24213b;--muted:#6d6880;--paper:#fffaf2;--purple:#6c4fd3;--yellow:#ffd166;--line:#e5dded}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 10%,#fff1b8 0,transparent 30%),radial-gradient(circle at 90% 20%,#e4d8ff 0,transparent 35%),var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1040px,94%);margin:auto;padding:24px 0 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{font-weight:900;font-size:clamp(1.4rem,4vw,2rem);letter-spacing:-1px}.brand span{color:var(--purple)}.local{font-size:.78rem;background:#e7f6ef;color:#09624c;border-radius:30px;padding:6px 12px;font-weight:750}.screen{display:none}.screen.active{display:block;animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;max-width:720px;margin:3vh auto 26px}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--purple);font-size:.8rem;font-weight:850}.hero h1{font-size:clamp(2.4rem,8vw,5rem);line-height:.95;margin:12px 0;letter-spacing:-4px}.hero p{color:var(--muted);font-size:1.08rem}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #37245b12}.panel h2{margin-top:0}.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.field{margin:14px 0}.field label,.label{display:block;font-size:.85rem;font-weight:800;margin-bottom:6px}input,textarea,select{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)}input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid #b9a6fa;outline-offset:2px}textarea{min-height:90px;resize:vertical}.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}.player-input{display:flex;align-items:center;gap:8px}.player-input span{font-size:1.5rem}.btn{border:0;border-radius:14px;padding:12px 20px;background:var(--purple);color:white;font-weight:800;box-shadow:0 4px 0 #49349a;transition:.15s}.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}.btn:active{transform:translateY(3px);box-shadow:none}.btn.secondary{background:#eee9f8;color:var(--ink);box-shadow:0 4px 0 #d5cbe9}.btn.gold{background:var(--yellow);color:var(--ink);box-shadow:0 4px 0 #d6a832}.btn.small{padding:8px 12px;font-size:.85rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.help{font-size:.86rem;color:var(--muted)}.error{color:#b4234b;font-weight:700;min-height:24px}
+.game-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:20px}.turnline{display:flex;justify-content:space-between;gap:10px;align-items:center}.round{background:#eee9f8;border-radius:20px;padding:5px 12px;font-size:.85rem;font-weight:800}.person{display:flex;align-items:center;gap:10px;font-weight:850}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-size:1.5rem}.challenge{margin:22px 0;padding:25px;border-radius:20px;background:linear-gradient(135deg,#f2edff,#fff6d9);border:2px dashed #b9a6fa}.category{text-transform:uppercase;letter-spacing:1.5px;color:var(--purple);font-weight:900;font-size:.76rem}.challenge h2{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2;margin:10px 0}.request{color:var(--muted);font-size:.9rem}.check{display:flex;gap:10px;align-items:flex-start;background:#f5f2fa;padding:12px;border-radius:12px}.check input{width:auto;margin-top:5px}.scorecard{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.scorecard.current{font-weight:850}.scorecard .avatar{width:34px;height:34px;font-size:1.1rem}.scorecard .points{margin-left:auto;font-weight:900;color:var(--purple)}.mini{font-size:.75rem;color:var(--muted)}
+.stars{display:flex;justify-content:center;gap:7px;margin:22px 0}.star{font-size:2.4rem;background:none;border:0;padding:3px;color:#d5cfdb}.star.selected{color:#f4b800;transform:scale(1.12)}.rating-person{text-align:center}.rating-person .avatar{margin:auto;width:70px;height:70px;font-size:2.2rem}.result{text-align:center}.big-points{font-size:3.5rem;font-weight:950;color:var(--purple);line-height:1}.breakdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}.chip{background:#f1edf8;padding:7px 12px;border-radius:20px;font-size:.9rem}.winner{text-align:center}.trophy{font-size:5rem}.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.history{max-height:360px;overflow:auto}.history-item{border-bottom:1px solid var(--line);padding:10px 0}.badge{display:inline-block;background:#fff0ba;border-radius:20px;padding:4px 9px;font-size:.78rem;font-weight:800;margin:3px}.confetti{position:fixed;top:-15px;width:10px;height:18px;z-index:20;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:720px){.game-grid,.setup-grid,.final-grid{grid-template-columns:1fr}.score-panel{order:2}.players{grid-template-columns:1fr}.hero h1{letter-spacing:-2px}.top{margin-bottom:8px}.local{font-size:.68rem}.wrap{padding-top:15px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand">BRAGGING <span>RIGHT</span></div><div class="local">● PRIVATE · PLAYS OFFLINE</div></header>
+<section id="setup" class="screen active">
+<div class="hero"><div class="eyebrow">The family party game</div><h1>Little wins.<br>Big brags.</h1><p>Celebrate achievements, tell your best stories, and cheer each other on. Pass one device around — no internet needed.</p></div>
+<div class="panel setup-grid"><div><h2>1. Choose your game</h2><div class="field"><label for="mode">Game length</label><select id="mode"><option value="3">Quick Brag · 3 rounds</option><option value="5" selected>Family Night · 5 rounds</option><option value="7">Season Showdown · 7 rounds</option></select></div><p class="help">Each player gets one turn per round. Allow about 2–3 minutes per turn.</p><button id="resume" class="btn secondary" style="display:none">Resume saved game</button></div><div><h2>2. Add the family</h2><div id="nameFields" class="players"></div><div class="actions"><button id="addPlayer" class="btn secondary small">+ Add player</button><button id="removePlayer" class="btn secondary small">− Remove</button></div></div></div>
+<div class="actions" style="justify-content:center"><button id="start" class="btn gold">Start the bragging →</button></div><p id="setupError" class="error" role="alert"></p><p class="help" style="text-align:center">2–8 players · All progress stays on this device</p>
+</section>
+<section id="play" class="screen"><div class="game-grid"><div class="panel"><div class="turnline"><div id="currentPerson" class="person"></div><div id="roundLabel" class="round"></div></div><div class="challenge"><div id="category" class="category"></div><h2 id="prompt"></h2><div id="requester" class="request"></div></div><div id="turnStart"><p>Do the challenge now, or share a real achievement that fits. Keep it kind and family-friendly!</p><div class="actions"><button id="didIt" class="btn">I did it — share my brag</button><button id="skip" class="btn secondary">Try another prompt</button></div></div><form id="bragForm" style="display:none"><div class="field"><label for="bragTitle">Give your brag a title</label><input id="bragTitle" maxlength="60" placeholder="My kitchen masterpiece" required></div><div class="field"><label for="bragStory">Tell the story</label><textarea id="bragStory" maxlength="300" placeholder="What did you do? Why are you proud of it?" required></textarea><div class="help"><span id="charCount">0</span>/300 characters</div></div><label class="check"><input id="proof" type="checkbox"><span><b>I have proof or a family witness</b><br><span class="help">Show a photo, demonstrate it, or ask someone to confirm. +5 points</span></span></label><div class="actions"><button class="btn gold" type="submit">Pass for family ratings →</button></div><p id="bragError" class="error" role="alert"></p></form></div><aside class="panel score-panel"><h2>Family Cards</h2><div id="scores"></div><p class="mini">Valid brag +25 · Proof +5 · Family rating +2 to +10</p><button id="reset" class="btn secondary small">Start over</button></aside></div></section>
+<section id="rate" class="screen"><div class="panel" style="max-width:650px;margin:auto"><div class="turnline"><div class="round">FAMILY RATING</div><div id="rateProgress" class="mini"></div></div><div id="bragReview" class="challenge"></div><div class="rating-person"><p class="label">Pass the device to</p><div id="raterAvatar" class="avatar"></div><h2 id="raterName"></h2><p>Rate the creativity, effort, and story. Be encouraging!</p><div id="stars" class="stars" aria-label="Choose a star rating"></div><p id="starWords" class="help">Choose 1–5 stars</p></div></div></section>
+<section id="result" class="screen"><div class="panel result" style="max-width:650px;margin:auto"><div class="eyebrow">BRAG COMPLETE</div><h2 id="resultTitle"></h2><div id="average"></div><div id="earned" class="big-points"></div><p>points earned</p><div id="breakdown" class="breakdown"></div><button id="nextTurn" class="btn">Next turn →</button></div></section>
+<section id="final" class="screen"><div class="winner"><div class="trophy">🏆</div><div class="eyebrow">FAMILY LEGENDS</div><h1 id="winners"></h1><p id="winnerText"></p></div><div class="final-grid"><div class="panel"><h2>Final Family Cards</h2><div id="finalScores"></div></div><div class="panel"><h2>Hall of Brags</h2><div id="history" class="history"></div></div></div><div class="actions" style="justify-content:center"><button id="playAgain" class="btn gold">Play again</button><button id="newPlayers" class="btn secondary">Change players</button></div></section>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const icons=['🦊','🐼','🦁','🐸','🐨','🐯','🐙','🦄'];
+const colors=['#ffd166','#c8e9f5','#ffc8d5','#c9eedd','#e1d4ff','#ffe1b5','#c8eef0','#f1d3f5'];
+const prompts=[
+['CREATIVITY','Show something you made or invent a new use for an everyday object.'],
+['HIDDEN TALENT','Share a skill that might surprise the family.'],
+['KINDNESS','Tell us about a time you helped someone without being asked.'],
+['KITCHEN CHAMPION','Describe your best food creation — or make up a silly recipe.'],
+['COURAGE','Share a time you tried something even though you were nervous.'],
+['FUNNY MOMENT','Tell a family-friendly story that still makes you laugh.'],
+['TEAMWORK','Celebrate something you achieved with somebody else.'],
+['QUICK BRAG','Name three things you did well this week. Pick one and tell the story.'],
+['IMAGINATION','Invent a mascot for our family and give it a special power.'],
+['PERFORMANCE','Perform a dramatic five-second acceptance speech for a tiny victory.'],
+['PROBLEM SOLVER','Tell us how you fixed, improved, or figured something out.'],
+['FAMILY FAN','Give another player a genuine compliment and explain why they deserve it.'],
+['MEMORY LANE','Share a favorite memory and what made it special.'],
+['NEW SKILL','Teach the group something simple in thirty seconds.'],
+['COMEBACK','Tell us about a mistake that helped you learn or improve.'],
+['GREATEST HIT','What is your proudest achievement this year? Make your case!'],
+['SILLY BRAG','Turn an ordinary chore into an epic heroic tale.'],
+['GRATITUDE','Brag about someone else in the family and their awesome quality.']
+];
+let playerCount=4,state=null;
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+function save(){if(state)localStorage.setItem('braggingRightSave',JSON.stringify(state));}
+function escapeHTML(s){const d=document.createElement('div');d.textContent=String(s);return d.innerHTML.replace(/"/g,'&quot;');}
+function personHTML(p){return `<span class="avatar" style="background:${p.color}">${p.icon}</span><span>${escapeHTML(p.name)}</span>`;}
+function renderNameFields(){
+ const old=[...document.querySelectorAll('.player-name')].map(x=>x.value);
+ $('nameFields').innerHTML=Array.from({length:playerCount},(_,i)=>`<div class="player-input"><span>${icons[i]}</span><input class="player-name" maxlength="18" aria-label="Player ${i+1} name" value="${escapeHTML(old[i]||`Player ${i+1}`)}"></div>`).join('');
+}
+function newState(players,rounds){return{players:players.map((name,i)=>({name,icon:icons[i],color:colors[i],score:0,stars:0,badges:[]})),rounds,round:1,turn:0,used:[],prompt:null,brag:null,ratingIndex:0,ratings:[],history:[],screen:'play'};}
+function current(){return state.players[state.turn];}
+function nextPrompt(){let choices=prompts.map((_,i)=>i).filter(i=>!state.used.includes(i));if(!choices.length){state.used=[];choices=prompts.map((_,i)=>i);}const pick=choices[Math.floor(Math.random()*choices.length)];state.used.push(pick);state.prompt=pick;state.brag=null;state.ratings=[];state.ratingIndex=0;}
+function scoreHTML(p,isCurrent){const badge=p.badges.length?`<div>${p.badges.map(b=>`<span class="badge">${b}</span>`).join('')}</div>`:'';return `<div><div class="scorecard ${isCurrent?'current':''}">${personHTML(p)}<span class="points">${p.score}</span></div>${badge}<div class="mini">${p.stars} Season ${p.stars===1?'Star':'Stars'}</div></div>`;}
+function renderScores(target='scores'){$(target).innerHTML=state.players.map((p,i)=>scoreHTML(p,target==='scores'&&i===state.turn)).join('');}
+function showPlay(){
+ state.screen='play';if(state.prompt===null)nextPrompt();save();show('play');
+ const p=current(),requester=state.players[(state.turn+1)%state.players.length];
+ $('currentPerson').innerHTML=personHTML(p);$('roundLabel').textContent=`ROUND ${state.round} OF ${state.rounds}`;
+ $('category').textContent=prompts[state.prompt][0];$('prompt').textContent=prompts[state.prompt][1];$('requester').textContent=`Brag requested by ${requester.name}`;
+ $('turnStart').style.display='block';$('bragForm').style.display='none';$('skip').disabled=false;$('skip').textContent='Try another prompt';$('bragForm').reset();$('charCount').textContent='0';$('bragError').textContent='';renderScores();
+}
+function beginRating(){state.screen='rate';state.ratingIndex=0;save();show('rate');renderRater();}
+function renderRater(){
+ const raters=state.players.filter((_,i)=>i!==state.turn),rater=raters[state.ratingIndex];
+ $('bragReview').innerHTML=`<div class="category">${escapeHTML(current().name)}'S BRAG</div><h2>${escapeHTML(state.brag.title)}</h2><p>${escapeHTML(state.brag.story)}</p>${state.brag.proof?'<span class="badge">✓ Proof or witness</span>':''}`;
+ $('raterAvatar').textContent=rater.icon;$('raterAvatar').style.background=rater.color;$('raterName').textContent=rater.name;$('rateProgress').textContent=`${state.ratingIndex+1} of ${raters.length}`;$('starWords').textContent='Choose 1–5 stars';
+ $('stars').innerHTML=[1,2,3,4,5].map(n=>`<button class="star" data-stars="${n}" aria-label="${n} stars">★</button>`).join('');
+ document.querySelectorAll('.star').forEach(b=>{b.onmouseenter=()=>highlightStars(+b.dataset.stars);b.onfocus=()=>highlightStars(+b.dataset.stars);b.onclick=()=>submitRating(+b.dataset.stars);});
+}
+function highlightStars(n){document.querySelectorAll('.star').forEach(b=>b.classList.toggle('selected',+b.dataset.stars<=n));$('starWords').textContent=['','Good effort','Nice brag','Great story','Excellent brag','Family legend!'][n];}
+function submitRating(n){
+ state.ratings.push(n);state.ratingIndex++;save();tone(440+n*80,.08);
+ if(state.ratingIndex<state.players.length-1)renderRater();else finishTurn();
+}
+function finishTurn(){
+ const avg=state.ratings.reduce((a,b)=>a+b,0)/state.ratings.length,bonus=Math.round(avg)*2,proof=state.brag.proof?5:0,total=25+proof+bonus,p=current();
+ p.score+=total;p.stars++;const milestone={3:'🌱 Rising Star',5:'⭐ Brag Boss',7:'👑 Family Legend'};if(milestone[p.stars]&&!p.badges.includes(milestone[p.stars]))p.badges.push(milestone[p.stars]);
+ state.history.push({player:p.name,title:state.brag.title,story:state.brag.story,average:avg,points:total});state.screen='result';state.last={avg,bonus,proof,total};save();show('result');
+ $('resultTitle').textContent=`${p.name}, that deserves a brag!`;$('average').textContent=`${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))} ${avg.toFixed(1)} average`;$('earned').textContent=`+${total}`;
+ $('breakdown').innerHTML=`<span class="chip">Valid brag +25</span>${proof?'<span class="chip">Proof +5</span>':''}<span class="chip">Family rating +${bonus}</span>`;
+ $('nextTurn').textContent=state.round===state.rounds&&state.turn===state.players.length-1?'See the winners →':'Next turn →';renderScores();tone(660,.12);setTimeout(()=>tone(880,.16),130);
+}
+function advance(){
+ if(state.turn<state.players.length-1)state.turn++;else if(state.round<state.rounds){state.round++;state.turn=0;}else{return showFinal();}
+ state.prompt=null;showPlay();
+}
+function showFinal(){
+ state.screen='final';save();show('final');const high=Math.max(...state.players.map(p=>p.score)),winners=state.players.filter(p=>p.score===high);
+ $('winners').textContent=winners.map(p=>p.name).join(' & ');$('winnerText').textContent=winners.length>1?'A tie! Every great brag deserves a celebration.':'Top bragger this game — but everyone brought something awesome!';
+ renderScores('finalScores');$('history').innerHTML=state.history.map(h=>`<div class="history-item"><b>${escapeHTML(h.title)}</b><div class="mini">${escapeHTML(h.player)} · ${h.points} points · ${h.average.toFixed(1)} ★</div><div>${escapeHTML(h.story)}</div></div>`).join('');confetti();
+}
+function confetti(){for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=Math.random()*1.5+'s';c.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(c);setTimeout(()=>c.remove(),4800);}}
+function tone(freq,duration){try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.05,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+duration);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+duration);o.onended=()=>a.close();}catch{}}
+function startGame(){
+ const names=[...document.querySelectorAll('.player-name')].map(x=>x.value.trim());
+ if(names.some(n=>!n))return $('setupError').textContent='Please give every player a name.';
+ if(new Set(names.map(n=>n.toLowerCase())).size!==names.length)return $('setupError').textContent='Please use a different name for each player.';
+ $('setupError').textContent='';state=newState(names,+$('mode').value);showPlay();
+}
+$('addPlayer').onclick=()=>{if(playerCount<8){playerCount++;renderNameFields();}};
+$('removePlayer').onclick=()=>{if(playerCount>2){playerCount--;renderNameFields();}};
+$('start').onclick=startGame;
+$('didIt').onclick=()=>{$('turnStart').style.display='none';$('bragForm').style.display='block';$('bragTitle').focus();};
+$('skip').onclick=()=>{nextPrompt();state.skipped=true;save();showPlay();};
+$('bragStory').oninput=e=>$('charCount').textContent=e.target.value.length;
+$('bragForm').onsubmit=e=>{e.preventDefault();const title=$('bragTitle').value.trim(),story=$('bragStory').value.trim();if(!title||!story)return $('bragError').textContent='Add a title and story before continuing.';state.brag={title,story,proof:$('proof').checked};beginRating();};
+$('nextTurn').onclick=advance;
+$('reset').onclick=()=>{if(confirm('Start over? This clears the current game.')){localStorage.removeItem('braggingRightSave');state=null;$('resume').style.display='none';show('setup');}};
+$('playAgain').onclick=()=>{state=newState(state.players.map(p=>p.name),state.rounds);showPlay();};
+$('newPlayers').onclick=()=>{localStorage.removeItem('braggingRightSave');state=null;$('resume').style.display='none';renderNameFields();show('setup');};
+$('resume').onclick=()=>{try{state=JSON.parse(localStorage.getItem('braggingRightSave'));if(!state||!state.players)throw Error();if(state.screen==='final')showFinal();else if(state.screen==='result'){const l=state.last,p=current();show('result');$('resultTitle').textContent=`${p.name}, that deserves a brag!`;$('average').textContent=`${l.avg.toFixed(1)} ★ average`;$('earned').textContent=`+${l.total}`;$('breakdown').innerHTML=`<span class="chip">Valid brag +25</span>${l.proof?'<span class="chip">Proof +5</span>':''}<span class="chip">Family rating +${l.bonus}</span>`;}else if(state.screen==='rate'){show('rate');renderRater();}else showPlay();}catch{localStorage.removeItem('braggingRightSave');$('resume').style.display='none';}};
+renderNameFields();if(localStorage.getItem('braggingRightSave'))$('resume').style.display='inline-block';
+</script></body></html>
